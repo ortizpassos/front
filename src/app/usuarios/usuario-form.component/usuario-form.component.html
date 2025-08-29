@@ -1,0 +1,78 @@
+<mat-card appearance="outlined">
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="grid">
+    <mat-form-field>
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>E-mail</mat-label>
+      <input matInput type="email" formControlName="email" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Data de Nascimento</mat-label>
+      <input matInput type="date" formControlName="dataNascimento" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Gênero</mat-label>
+      <mat-select formControlName="genero">
+        <mat-option value="Masculino">Masculino</mat-option>
+        <mat-option value="Feminino">Feminino</mat-option>
+        <mat-option value="Outro">Outro</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Renda Salarial (R$)</mat-label>
+      <input matInput type="number" formControlName="renda" />
+    </mat-form-field>
+
+    <div formGroupName="escolaridade" class="span-2">
+      <mat-form-field>
+        <mat-label>Grau</mat-label>
+        <mat-select formControlName="grau">
+          <mat-option *ngFor="let g of graus" [value]="g">{{ g }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Situação</mat-label>
+        <mat-select formControlName="situacao">
+          <mat-option *ngFor="let s of situacoes" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="span-2 cep-row">
+      <mat-form-field>
+        <mat-label>CEP</mat-label>
+        <input matInput formControlName="cep" (blur)="buscarCEP()" placeholder="00000-000" />
+      </mat-form-field>
+      <button mat-stroked-button type="button" (click)="buscarCEP()">Buscar CEP</button>
+    </div>
+
+    <mat-form-field>
+      <mat-label>Estado</mat-label>
+      <input matInput formControlName="estado" disabled />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Cidade</mat-label>
+      <input matInput formControlName="cidade" disabled />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Bairro</mat-label>
+      <input matInput formControlName="bairro" disabled />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Logradouro</mat-label>
+      <input matInput formControlName="logradouro" disabled />
+    </mat-form-field>
+
+    <div class="actions span-2">
+      <button mat-flat-button color="primary" type="submit">Salvar</button>
+      <button mat-button type="reset">Limpar</button>
+    </div>
+  </form>
+</mat-card>

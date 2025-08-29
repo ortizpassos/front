@@ -1,0 +1,30 @@
+<mat-card appearance="outlined" class="mb">
+  <h3>Total de Pessoas: {{ total }}</h3>
+  <mat-chip-set>
+    <mat-chip>Masculino: {{ genero.masculino }}</mat-chip>
+    <mat-chip>Feminino: {{ genero.feminino }}</mat-chip>
+    <mat-chip>Outro: {{ genero.outro }}</mat-chip>
+  </mat-chip-set>
+</mat-card>
+
+<mat-card appearance="outlined" class="mb">
+  <h3>Por Estado</h3>
+  <div *ngFor="let k of (porEstado | keyvalue)">{{ k.key }}: {{ k.value }}</div>
+</mat-card>
+
+<mat-card appearance="outlined" class="mb">
+  <h3>Faixa Etária</h3>
+  <div *ngFor="let k of (faixaEtaria | keyvalue)">{{ k.key }}: {{ k.value }}</div>
+</mat-card>
+
+<mat-card appearance="outlined" class="mb">
+  <h3>Renda (qtd e %)</h3>
+  <div *ngFor="let k of (renda | keyvalue)">
+    {{ k.key }}: {{ k.value.q }} ({{ k.value.p | number:'1.0-1' }}%)
+  </div>
+</mat-card>
+
+<mat-card appearance="outlined">
+  <h3>Escolaridade (grau + situação)</h3>
+  <div *ngFor="let k of (escolaridade | keyvalue)">{{ k.key }}: {{ k.value }}</div>
+</mat-card>
